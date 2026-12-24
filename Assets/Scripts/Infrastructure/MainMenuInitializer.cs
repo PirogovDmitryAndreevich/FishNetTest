@@ -11,28 +11,42 @@ namespace Infrastructure
     {
         private Hud _hud;
         private INetworkService _networkService;
-        private LevelSceneInitializer _levelInitializer;
+        private ServerLevelInitializer _serverLevelInitializer;
+        private ClientLevelInitializer _clientLevelInitializer;
 
         public void Dispose()
         {
-            _hud.PlaySelectedLevel -= OnPlay;
-            _levelInitializer?.Dispose();
+            _networkService.SceneLoadCompleted -= OnLevelLoaded;
+            _hud.PlaySelectedLevel -= OnPlay;            
+            _serverLevelInitializer?.Dispose();
         }
 
         internal void Init(
             INetworkService networkService,
             INpcFactory npcFactory,
             INpcStaticData npcStaticData,
-            LevelGameLoop gameLoop)
+            LevelGameLoop gameLoop,
+            PlayerUpdaterBehaviour playerUpdaterBehaviour)
         {
             _networkService = networkService;
 
-            _levelInitializer =
-                new LevelSceneInitializer(
+            _networkService.SceneLoadCompleted += OnLevelLoaded;
+
+            PlayerFactory playerFactory = new PlayerFactory();
+
+            _serverLevelInitializer =
+                new ServerLevelInitializer(
                     _networkService,
                     npcFactory,
-                    npcStaticData,
-                    gameLoop);
+                    npcStaticData,   
+                    gameLoop,
+                    playerFactory);
+
+            _clientLevelInitializer =
+                new ClientLevelInitializer(
+                    _networkService,
+                    playerUpdaterBehaviour,
+                    playerFactory);
 
             var prefabHud = Resources.Load<GameObject>("MainMenu");
             _hud = UnityEngine.Object.Instantiate(prefabHud).GetComponent<Hud>();
@@ -42,17 +56,14 @@ namespace Infrastructure
             _hud.PlaySelectedLevel += OnPlay;
         }
 
-        internal void OnPlay(string sceneName)
-        {
-            _networkService.SceneLoadCompleted += OnLevelLoaded;
+        internal void OnPlay(string sceneName) 
+        {            
             _networkService.LoadGameScene(sceneName);
         }
 
         internal void OnLevelLoaded()
         {
-            _networkService.SceneLoadCompleted -= OnLevelLoaded;
-
-            _levelInitializer.InitScene();
+            _serverLevelInitializer.Initialize();
         }
     }
 }

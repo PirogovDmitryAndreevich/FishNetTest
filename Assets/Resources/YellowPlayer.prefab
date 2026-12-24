@@ -125,7 +125,7 @@ GameObject:
   m_Component:
   - component: {fileID: 475448656651591813}
   - component: {fileID: 1237703913238509336}
-  - component: {fileID: 790316609874554519}
+  - component: {fileID: -5214421624122031131}
   - component: {fileID: 1104913810848783940}
   - component: {fileID: 8607983104613692969}
   - component: {fileID: 3253871111114583896}
@@ -179,7 +179,7 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 1, z: 0}
---- !u!114 &790316609874554519
+--- !u!114 &-5214421624122031131
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -188,14 +188,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1704856969347256403}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7554e43f027dac24fb3309bc602d6e92, type: 3}
+  m_Script: {fileID: 11500000, guid: f1ec2eda60c480f4cab6ef76c1b131ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Scenarios::Scenarios.PlayerCharacterController
+  m_EditorClassIdentifier: Scenarios::Scenarios.PlayerView
   _inputReader: {fileID: 1104913810848783940}
+  _characterController: {fileID: 1237703913238509336}
   _cameraFollowTarget: {fileID: 6154934766478473265}
-  _moveSpeed: 5
-  _rotationSpeed: 10
-  _gravity: -20
 --- !u!114 &1104913810848783940
 MonoBehaviour:
   m_ObjectHideFlags: 0

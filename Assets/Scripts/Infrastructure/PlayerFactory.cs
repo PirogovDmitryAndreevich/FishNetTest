@@ -1,26 +1,39 @@
 using NetworkService;
+using PlayerMovementer;
 using Scenarios;
 using System;
 using UnityEngine;
 
 namespace Infrastructure
 {
-    internal sealed class PlayerFactory
+    public sealed class PlayerFactory
     {
-        public PlayerCharacterController Create(
+        public PlayerView Create(
             PlayerType playerType,
             Vector3 position,
             Quaternion rotation)
         {
-            PlayerCharacterController prefab = LoadPrefab(playerType);
+            PlayerView prefab = LoadPrefab(playerType);
 
             return UnityEngine.Object.Instantiate(
                 prefab,
                 position,
-                rotation);
+                rotation);      
         }
 
-        private PlayerCharacterController LoadPrefab(PlayerType playerType)
+        public PlayerPresenter CreatePresenter(PlayerView view)
+        {
+            IPlayerMovement movement = PlayerMovementComposition.Create(
+                view.transform,
+                view.CharacterController,
+                speed: 5f,
+                rotationSpeed: 10f,
+                gravity: -20f);
+
+            return new PlayerPresenter(view, movement);
+        }
+
+        private PlayerView LoadPrefab(PlayerType playerType)
         {
             string prefabPath = playerType switch
             {
@@ -33,8 +46,8 @@ namespace Infrastructure
                                     "Unknown player type.")
             };
 
-            PlayerCharacterController prefab =
-                Resources.Load<PlayerCharacterController>(prefabPath);
+            PlayerView prefab =
+                Resources.Load<PlayerView>(prefabPath);
 
             if (prefab == null)
             {

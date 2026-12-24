@@ -26,6 +26,7 @@ namespace Infrastructure
 
             RegisterNpcDependencies(builder);
 
+            builder.Register<PlayerUpdaterBehaviour>(Lifetime.Singleton);
             builder.Register<NpcUpdater>(Lifetime.Singleton);
             builder.Register<LevelGameLoop>(Lifetime.Singleton);
 

@@ -1,5 +1,6 @@
 using EnricoBC.ThirdPersonCamera;
 using InputReader;
+using PlayerMovementer;
 using System;
 using UnityEngine;
 
@@ -20,6 +21,7 @@ namespace Scenarios
 
         private ThirdPersonCamera _camera;
         private Transform _cameraTransform;
+        private IPlayerMovement _playerMovement;
         private UnityEngine.CharacterController _characterController;
         private float _verticalVelocity;
         private bool _hasLocalControl;
@@ -27,6 +29,13 @@ namespace Scenarios
         private void Awake()
         {
             _characterController = GetComponent<UnityEngine.CharacterController>();
+
+            _playerMovement = PlayerMovementComposition.Create(
+                transform,
+                _characterController,
+                _moveSpeed,
+                _rotationSpeed,
+                _gravity);
 
             _inputReader.enabled = false;
         }
@@ -78,43 +87,11 @@ namespace Scenarios
             if (!_hasLocalControl)
                 return;
 
-            Move();
+            _playerMovement.Move(
+                _inputReader.MoveInput,
+                _cameraTransform);
+
             RotateCamera();
-        }
-
-        private void Move()
-        {
-            Vector2 input = _inputReader.MoveInput;
-
-            Vector3 forward = Vector3.ProjectOnPlane(
-                _cameraTransform.forward, Vector3.up).normalized;
-
-            Vector3 right = Vector3.ProjectOnPlane(
-                _cameraTransform.right, Vector3.up).normalized;
-
-            Vector3 direction = forward * input.y + right * input.x;
-
-            direction = Vector3.ClampMagnitude(direction, 1f);
-
-            if (direction.sqrMagnitude > 0.001f)
-            {
-                Quaternion targetRotation = Quaternion.LookRotation(direction);
-
-                transform.rotation = Quaternion.Slerp(
-                    transform.rotation,
-                    targetRotation,
-                    _rotationSpeed * Time.deltaTime);
-            }
-
-            if (_characterController.isGrounded && _verticalVelocity < 0f)
-                _verticalVelocity = -2f;
-
-            _verticalVelocity += _gravity * Time.deltaTime;
-
-            Vector3 velocity = direction * _moveSpeed;
-            velocity.y = _verticalVelocity;
-
-            _characterController.Move(velocity * Time.deltaTime);
         }
 
         private void RotateCamera()

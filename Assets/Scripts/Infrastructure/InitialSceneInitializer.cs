@@ -13,7 +13,7 @@ namespace Infrastructure
         private readonly INpcFactory _npcFactory;
         private readonly INpcStaticData _npcStaticData;
         private readonly LevelGameLoop _gameLoop;
-
+        private readonly PlayerUpdaterBehaviour _playerUpdaterBehaviour;
         private MainMenuInitializer _mainMenu;
 
         [Inject]
@@ -22,13 +22,15 @@ namespace Infrastructure
             INetworkService networkService,
             INpcFactory npcFactory,
             INpcStaticData npcStaticData,
-            LevelGameLoop gameLoop)
+            LevelGameLoop gameLoop,
+            PlayerUpdaterBehaviour playerUpdaterBehaviour)
         {
             _sceneLoader = sceneLoader;
             _networkService = networkService;
             _npcFactory = npcFactory;
             _npcStaticData = npcStaticData;
             _gameLoop = gameLoop;
+            _playerUpdaterBehaviour = playerUpdaterBehaviour;
         }
 
         public void Initialize()
@@ -36,8 +38,11 @@ namespace Infrastructure
             _sceneLoader.Load("MainMenu", InitMainMenu);
         }
 
-        public void Tick() => 
+        public void Tick()
+        {
             _gameLoop.Tick();
+            _playerUpdaterBehaviour.Tick();
+        }
 
         private void InitMainMenu()
         {
@@ -47,7 +52,8 @@ namespace Infrastructure
                 _networkService,
                 _npcFactory,
                 _npcStaticData,
-                _gameLoop);
+                _gameLoop,
+                _playerUpdaterBehaviour);
         }
     }
 }

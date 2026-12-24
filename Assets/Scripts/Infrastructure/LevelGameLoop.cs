@@ -29,10 +29,11 @@ namespace Infrastructure
 
         public void Tick()
         {
-            if (!_isRunning || !_networkService.IsHost)
+            if (!_isRunning)
                 return;
 
-            _npcUpdater.Tick();
+            if (_networkService.IsHost)
+                _npcUpdater.Tick();
         }
     }
 }
