@@ -1,0 +1,22 @@
+{
+    "name": "Dreams.Platform.NpcStaticDataService.Tests",
+    "rootNamespace": "Dreams.Platform.NpcStaticDataService.Tests",
+    "references": [
+        "Dreams.Platform.NpcStaticDataService"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

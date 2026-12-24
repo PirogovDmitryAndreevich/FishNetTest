@@ -1,0 +1,29 @@
+{
+    "name": "Scenarios",
+    "rootNamespace": "Scenarios",
+    "references": [
+        "GUID:7ce1e135c1e911042ba3fd84911d0e92",
+        "GUID:6055be8ebefd69e48b49212b09b47b2f",
+        "GUID:b4013ce63eb6a64498b5ae3482d5d7f0",
+        "GUID:4e2d50989df9084439e436682d596b72",
+        "GUID:d2712fe2434b7d04498a3618b47a8131",
+        "GUID:f0bc71a2f6fff95449b45fef11a85ba2",
+        "GUID:c2f162af454b40248a76d25cbb8736e9",
+        "GUID:92b0e296292bb6c4a970cc7afd56e6da",
+        "GUID:4e22722009beba54d8baaf6475a6582f",
+        "GUID:ff3eaa382f18e144e94a3da2f75153a7",
+        "GUID:74dde4f2422e88b48891fc729c2bbf18",
+        "GUID:dfe94f946cfaf7a4fbd7a3b812d9ff2a",
+        "GUID:2942ed705ecfd3940a89a3838e9e5c6e",
+        "GUID:09316214a12b96f4a8b9ad8ac7ca4340"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Dreams.Platform.NpcStaticDataService.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:5313116b5e617994d86cfcde52b062b6"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

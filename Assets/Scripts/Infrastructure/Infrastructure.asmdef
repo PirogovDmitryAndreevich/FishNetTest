@@ -1,0 +1,32 @@
+{
+    "name": "Infrastructure",
+    "rootNamespace": "Infrastructure",
+    "references": [
+        "GUID:7c88a4a7926ee5145ad2dfa06f454c67",
+        "GUID:b0214a6008ed146ff8f122a6a9c2f6cc",
+        "GUID:7ce1e135c1e911042ba3fd84911d0e92",
+        "GUID:7f48f7d365f063048ae4ba6e25daf8d3",
+        "GUID:565522556f171b649b1be320902a4675",
+        "GUID:f0bc71a2f6fff95449b45fef11a85ba2",
+        "GUID:c2f162af454b40248a76d25cbb8736e9",
+        "GUID:92b0e296292bb6c4a970cc7afd56e6da",
+        "GUID:4e22722009beba54d8baaf6475a6582f",
+        "GUID:d2712fe2434b7d04498a3618b47a8131",
+        "GUID:dfe94f946cfaf7a4fbd7a3b812d9ff2a",
+        "GUID:ff3eaa382f18e144e94a3da2f75153a7",
+        "GUID:f76d26d3799e34f489983f8744b62213",
+        "GUID:5313116b5e617994d86cfcde52b062b6",
+        "GUID:74dde4f2422e88b48891fc729c2bbf18",
+        "GUID:09316214a12b96f4a8b9ad8ac7ca4340",
+        "GUID:2942ed705ecfd3940a89a3838e9e5c6e"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

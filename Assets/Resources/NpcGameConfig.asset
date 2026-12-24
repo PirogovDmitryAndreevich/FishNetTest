@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3be44ad750e24b4da4586f2eb911443, type: 3}
+  m_Name: NpcGameConfig
+  m_EditorClassIdentifier: Bloodsuckers.Infrastructure.Runtime::Bloodsuckers.Infrastructure.GameConfig
+  Type: 0
+  Health: 0
+  PlayerLayerMask:
+    serializedVersion: 2
+    m_Bits: 576
+  Obstacle:
+    serializedVersion: 2
+    m_Bits: 1
+  IdleDuration: 1.5
+  FleeDistance: 10
+  AlertDuration: 1.5
+  ShockDuration: 0
+  MinPanicLevel: 0
+  MaxPanicLevel: 1
+  PanicIncreaseRate: 0.1
+  PanicDecreaseRate: 0.1
+  PanicRecoveryLevel: 0.5
+  Levels:
+  - LevelKey: Level
+    NpcSpawnPointsData:
+    - Type: 0
+      Position: {x: -6.7121263, y: 0.000000080555765, z: 0.7710002}
+      WayPoints:
+      - Position: {x: -4.3621264, y: 0.000000080555765, z: -4.3489995}
+      - Position: {x: -4.3721266, y: 0.000000080555765, z: 5.2710004}
+      - Position: {x: -14.652126, y: 0.000000080555765, z: 5.2310004}
