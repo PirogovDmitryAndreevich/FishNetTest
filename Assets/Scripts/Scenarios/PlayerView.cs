@@ -1,15 +1,18 @@
+using Health;
 using InputReader;
+using System;
 using UnityEngine;
 
 namespace Scenarios
 {
-    [RequireComponent(typeof(CharacterController), typeof(SimpleInputReader))]
+    [RequireComponent(typeof(CharacterController), typeof(SimpleInputReader), typeof(HealthPool))]
     public sealed class PlayerView : MonoBehaviour
     {
         [Header("References")]
         [SerializeField] private SimpleInputReader _inputReader;
         [SerializeField] private CharacterController _characterController;
         [SerializeField] private Transform _cameraFollowTarget;
+        [SerializeField] private HealthPool _healthPool;
 
         public Transform CameraFollowTarget => _cameraFollowTarget;
 
@@ -17,7 +20,16 @@ namespace Scenarios
             CashesSimpleInputReader();
 
         public CharacterController CharacterController => _characterController ??
-            CashesCharacterController();        
+            CashesCharacterController();
+
+        public HealthPool HealthPool => _healthPool ??
+            CashesHealthPool();
+
+        private HealthPool CashesHealthPool()
+        {
+            _healthPool = GetComponent<HealthPool>();
+            return _healthPool;
+        }
 
         private CharacterController CashesCharacterController()
         {

@@ -1,3 +1,4 @@
+using Health;
 using NetworkService;
 using PlayerMovementer;
 using Scenarios;
@@ -23,6 +24,11 @@ namespace Infrastructure
 
         public PlayerPresenter CreatePresenter(PlayerView view)
         {
+            PlayerModel model = new PlayerModel(
+                view.HealthPool.Health,
+                0f,
+                !view.HealthPool.IsDeath);
+
             IPlayerMovement movement = PlayerMovementComposition.Create(
                 view.transform,
                 view.CharacterController,
@@ -30,7 +36,7 @@ namespace Infrastructure
                 rotationSpeed: 10f,
                 gravity: -20f);
 
-            return new PlayerPresenter(view, movement);
+            return new PlayerPresenter(view,model, movement, view.HealthPool);
         }
 
         private PlayerView LoadPrefab(PlayerType playerType)

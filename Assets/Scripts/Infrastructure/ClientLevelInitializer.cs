@@ -10,6 +10,9 @@ namespace Infrastructure
         private readonly PlayerFactory _playerFactory;
         private readonly PlayerUpdaterBehaviour _playerUpdaterBehaviour;
 
+        private PlayerView _localPlayerView;
+        private PlayerPresenter _localPlayerPresenter;
+
         public ClientLevelInitializer(
             INetworkService networkService,
             PlayerUpdaterBehaviour playerUpdaterBehaviour,
@@ -30,7 +33,7 @@ namespace Infrastructure
             _networkService.NetworkObjectDespawned -= OnNetworkObjectDespawned;
             _networkService.NetworkObjectsCleared -= OnNetworkObjectsCleared;
 
-            _playerUpdaterBehaviour.Start(null);
+            ClearLocalPlayer();
         }
 
         private void OnNetworkObjectSpawned(GameObject gameObject, bool isOwner)
@@ -41,26 +44,38 @@ namespace Infrastructure
             if (!gameObject.TryGetComponent(out PlayerView view))
                 return;
 
+            if (_localPlayerView == view)
+                return;
+
+            ClearLocalPlayer();
+
             PlayerPresenter presenter = _playerFactory.CreatePresenter(view);
 
-            _playerUpdaterBehaviour.Start(presenter);
+            _playerUpdaterBehaviour.SetPresenter(presenter);
             presenter.SetLocalControl(true);
         }
 
         private void OnNetworkObjectDespawned(GameObject gameObject)
         {
-            if (gameObject == null)
+            if (gameObject == null || _localPlayerView == null)
                 return;
 
-            if (!gameObject.TryGetComponent(out PlayerView view))
-                return;
-
-            _playerUpdaterBehaviour.Start(null);
+            if (gameObject == _localPlayerView.gameObject)
+                ClearLocalPlayer();
         }
 
-        private void OnNetworkObjectsCleared()
+        private void OnNetworkObjectsCleared() => 
+            ClearLocalPlayer();
+
+        private void ClearLocalPlayer()
         {
-            _playerUpdaterBehaviour.Start(null);
+            _playerUpdaterBehaviour.SetPresenter(null);
+
+            if (_localPlayerPresenter != null)
+                _localPlayerPresenter.SetLocalControl(false);
+
+            _localPlayerPresenter = null;
+            _localPlayerView = null;
         }
     }
 }

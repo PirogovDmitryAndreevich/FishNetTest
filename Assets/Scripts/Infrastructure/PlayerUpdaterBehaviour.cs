@@ -6,7 +6,7 @@ namespace Infrastructure
     {
         private PlayerPresenter _playerPresenter;
 
-        public void Start(PlayerPresenter playerPresenter) => 
+        public void SetPresenter(PlayerPresenter playerPresenter) => 
             _playerPresenter = playerPresenter;
 
         public void Tick() =>

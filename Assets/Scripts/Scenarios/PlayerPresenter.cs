@@ -1,4 +1,5 @@
 using EnricoBC.ThirdPersonCamera;
+using Health;
 using PlayerMovementer;
 using System;
 using UnityEngine;
@@ -8,8 +9,9 @@ namespace Scenarios
     public sealed class PlayerPresenter
     {
         private readonly PlayerView _view;
+        private readonly PlayerModel _model;
         private readonly IPlayerMovement _movement;
-
+        private readonly IHealthPool _healthPool;
         private ThirdPersonCamera _camera;
         private Transform _cameraTransform;
 
@@ -17,10 +19,14 @@ namespace Scenarios
 
         public PlayerPresenter(
             PlayerView view,
-            IPlayerMovement movement)
+            PlayerModel model,
+            IPlayerMovement movement,
+            IHealthPool healthPool)
         {
             _view = view;
+            _model = model;
             _movement = movement;
+            _healthPool = healthPool;
         }
 
         public PlayerView View => _view;
@@ -86,6 +92,9 @@ namespace Scenarios
             _camera.UpdateCamera(
                 _view.InputReader.LookInput.x,
                 _view.InputReader.LookInput.y);
+
+            _model.SetHealth(_healthPool.Health);
+            _model.SetIsAlive(!_healthPool.IsDeath);
         }
     }
 }
